@@ -1,6 +1,6 @@
 configmap:
-    mycnf-file: [mysqld]
-                  innodb_redo_log_capacity=2G
+    mycnf-file: "[mysqld]
+                  innodb_redo_log_capacity=2G"
 deployment:
     imageRepo: shivan25s/mysql
     imageVersion: v1
