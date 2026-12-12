@@ -4,9 +4,9 @@ metadata:
   name: cart
   namespace: roboshop
 data:
-  REDIS_HOST: {{ .Values.congifmap.redishost }}
-  CATALOGUE_HOST: {{ .Values.congifmap.cataloguehost }}
-  CATALOGUE_PORT: {{ .Values.congifmap.catalogueport }}
+  REDIS_HOST: "{{ .Values.congifmap.redishost }}"
+  CATALOGUE_HOST: "{{ .Values.congifmap.cataloguehost }}"
+  CATALOGUE_PORT: "{{ .Values.congifmap.catalogueport }}"
 ---
 apiVersion: apps/v1
 kind: Deployment
