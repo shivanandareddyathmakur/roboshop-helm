@@ -5,8 +5,8 @@ metadata:
   namespace: roboshop
 data:
   MONGO: "true"
-  REDIS_URL: {{ .Values.configmap.redisURL}}
-  MONGO_URL: {{ .Values.configmap.mongoURL}}
+  REDIS_URL: "{{ .Values.configmap.redisURL }}"
+  MONGO_URL: "{{ .Values.configmap.mongoURL }}"
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -36,7 +36,7 @@ spec:
     spec:
       containers:
       - name: user
-        image: {{ .Values.deployment.imageRepo }}:{{ .Values.deployment.imageVersion }}
+        image: "{{ .Values.deployment.imageRepo }}:{{ .Values.deployment.imageVersion }}"
         imagePullPolicy: Always
         envFrom:
         - configMapRef:
@@ -63,7 +63,7 @@ metadata:
   name: user
   namespace: roboshop
 spec:
-  type: {{ .Values.service.type }}
+  type: "{{ .Values.service.type }}"
   selector:
     project: roboshop
     component: user
