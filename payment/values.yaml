@@ -4,8 +4,6 @@ configmap:
   userhost: user
   userport: 8080
   amqphost: rabbitmq
-  amqpuser: roboshop
-  amqppass: roboshop123
 deployment: 
   imageRepo: shivan25s/payment
   imageVersion: v1
