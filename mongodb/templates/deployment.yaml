@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongodb
+  namespace: roboshop
+  #replicaset labels
+  labels:
+    project: roboshop
+    component: mongodb
+    tier: db
+spec: 
+  replicas: 1
+  #these labels are used to select pods
+  selector:
+    matchLabels:
+      project: roboshop
+      component: mongodb
+      tier: db
+  #pod definition
+  template:
+    metadata:
+      labels: 
+        project: roboshop
+        component: mongodb
+        tier: db
+    spec:
+      containers: 
+      - name: mongodb
+        image: "{{ .Values.deployment.imageRepo }}:{{ .Values.deployment.imageVersion }}"
+        imagePullPolicy: Always #nginx:alpine-perl  #deployment can handle the changes in image and automatically creates new pods and delete old pods - if you a simple pod then you made changes in configuration then if you delete that old pod it generates the new pod with new config.
+        readinessProbe:
+          tcpSocket:
+            port: 27017
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        livenessProbe:
+          tcpSocket:
+            port: 27017
+          initialDelaySeconds: 5
+          periodSeconds: 5

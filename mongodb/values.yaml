@@ -1,0 +1,5 @@
+deployment:
+  imageRepo: shivan25s/mongodb
+  imageVersion: v1
+service:
+    type: clusterIP
