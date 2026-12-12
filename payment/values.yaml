@@ -1,11 +1,11 @@
 configmap:
-  carthost: "cart"
+  carthost: cart
   cartport: 8080
-  userhost: "user"
+  userhost: user
   userport: 8080
-  amqphost: "rabbitmq"
-  amqpuser: "roboshop"
-  amqpuser: "roboshop123"
+  amqphost: rabbitmq
+  amqpuser: roboshop
+  amqpuser: roboshop123
 deployment: 
   imageRepo: shivan25s/payment
   imageVersion: v1

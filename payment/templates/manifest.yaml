@@ -5,9 +5,9 @@ metadata:
   namespace: roboshop
 data:
   CART_HOST: {{ .Values.configmap.carthost }}
-  CART_PORT: {{ .Values.configmap.cartport }}
+  CART_PORT: "{{ .Values.configmap.cartport }}"
   USER_HOST: {{ .Values.configmap.userhost }}
-  USER_PORT: {{ .Values.configmap.userport }}
+  USER_PORT: "{{ .Values.configmap.userport }}"
   AMQP_HOST: {{ .Values.configmap.amqphost }}
   AMQP_USER: {{ .Values.configmap.amqpuser }}
   AMQP_PASS: {{ .Values.configmap.amqppass }}
