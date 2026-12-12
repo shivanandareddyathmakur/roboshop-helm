@@ -1,0 +1,14 @@
+configmap:
+  carthost: "cart"
+  cartport: "8080"
+  userhost: "user"
+  userport: "8080"
+  amqphost: "rabbitmq"
+  amqpuser: "roboshop"
+  amqpuser: "roboshop123"
+deployment: 
+  imageRepo: shivan25s/payment
+  imageVersion: v1
+service:
+  type: ClusterIP
+#by default it take from value.yaml file only
