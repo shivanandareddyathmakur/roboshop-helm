@@ -1,0 +1,9 @@
+configmap:
+  cartendpoint: "cart:8080"
+  dbhost: "mysql"
+deployment: 
+  imageRepo: shivan25s/shipping
+  imageVersion: v1
+service:
+  type: ClusterIP
+#by default it take from value.yaml file only
