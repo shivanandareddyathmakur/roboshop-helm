@@ -26,7 +26,7 @@ spec:
     spec:
       containers: 
       - name: redis
-        image: "{{ .Values.deployment.imageRepo }}:{{ .Values.deployment.imageVersion }}"
+        image: {{ .Values.deployment.imageRepo }}:{{ .Values.deployment.imageVersion }}
         imagePullPolicy: Always #nginx:alpine-perl  #deployment can handle the changes in image and automatically creates new pods and delete old pods - if you a simple pod then you made changes in configuration then if you delete that old pod it generates the new pod with new config.
         readinessProbe:
           tcpSocket:
