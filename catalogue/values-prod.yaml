@@ -1,0 +1,10 @@
+configmap:
+  mongoURL: "mongodb://mongodb:27017/catalogue"
+deployment: 
+  imageRepo: shivan25s/catalogue
+  imageVersion: v3
+#by default it take from value.yaml file only
+#in realtime values will be different for prod and dev or anything
+
+#you gave v2 here in imageversion and you wanna run it you can use 
+# helm upgrade catalogue -f values-dev.yaml --set deployment.imageVersion="v3" or V3
