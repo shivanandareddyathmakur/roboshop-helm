@@ -1,0 +1,72 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mysql
+  namespace: roboshop
+data:
+  my.cnf: |
+    {{ .Values.configmap.mycnf-file }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql
+  namespace: roboshop
+  #replicaset labels
+  labels:
+    project: roboshop
+    component: mysql
+    tier: db
+spec: 
+  replicas: 1
+  #these labels are used to select pods
+  selector:
+    matchLabels:
+      project: roboshop
+      component: mysql
+      tier: db
+  #pod definition
+  template:
+    metadata:
+      labels: 
+        project: roboshop
+        component: mysql
+        tier: db
+    spec:
+      containers: 
+      - name: mysql
+        image: "{{ .Values.deployment.imageRepo }}:{{ .Values.deployment.imageVersion }}"
+        imagePullPolicy: Always #nginx:alpine-perl  #deployment can handle the changes in image and automatically creates new pods and delete old pods - if you a simple pod then you made changes in configuration then if you delete that old pod it generates the new pod with new config.
+        # readinessProbe:
+        #   tcpSocket:
+        #     port: 3306
+        #   initialDelaySeconds: 10
+        #   periodSeconds: 10
+        # livenessProbe:
+        #   tcpSocket:
+        #     port: 3306
+        #   initialDelaySeconds: 5
+        #   periodSeconds: 5
+        volumeMounts:
+        - name: mysql-config
+          mountPath: /etc/mysql/conf.d/my.conf
+          subPath: my.cnf
+      volumes:
+      - name: mysql-config
+        configMap:
+          name: mysql
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql
+  namespace: roboshop
+spec:  
+  selector:
+    project: roboshop
+    component: mysql
+    tier: db
+  ports:
+  - protocol: TCP
+    port: 3306 #service port
+    targetPort: 3306 #containerport
