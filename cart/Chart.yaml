@@ -1,5 +1,5 @@
 apiVersion: v2 #The chart API version (required) - helm version
-name: catalogue #The name of the chart (required)-chart name
+name: cart #The name of the chart (required)-chart name
 version: 1.0.0 #The version of the chart (required)-chart version
-description: catalogue installation
+description: cart installation
 appVersion: v1

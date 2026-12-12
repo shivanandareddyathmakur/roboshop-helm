@@ -1,6 +1,10 @@
 configmap:
-  mongoURL: "mongodb://mongodb:27017/catalogue"
+  redishost: "redis"
+  cataloguehost: "catalogue"
+  catalogueport: "8080"
 deployment: 
-  imageRepo: shivan25s/catalogue
+  imageRepo: shivan25s/cart
   imageVersion: v1
+service:
+  type: ClusterIP
 #by default it take from value.yaml file only
