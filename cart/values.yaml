@@ -1,7 +1,7 @@
 configmap:
-  redishost: "redis"
-  cataloguehost: "catalogue"
-  catalogueport: "8080"
+  redishost: redis
+  cataloguehost: catalogue
+  catalogueport: 8080
 deployment: 
   imageRepo: shivan25s/cart
   imageVersion: v1
