@@ -4,8 +4,8 @@ metadata:
   name: mongodb
   namespace: roboshop
 spec:  
+  type: "{{ .Values.service.type }}"
   selector:
-    type: "{{ .Values.service.type }}"
     project: roboshop
     component: mongodb
     tier: db
