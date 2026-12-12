@@ -5,7 +5,8 @@ metadata:
   namespace: roboshop
 data:
   my.cnf: |
-    {{ .Values.configmap.mycnf-file }}
+    [mysqld]
+      innodb_redo_log_capacity=2G
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -61,7 +62,8 @@ kind: Service
 metadata:
   name: mysql
   namespace: roboshop
-spec:  
+spec:
+  type: {{ .Values.service.type }}
   selector:
     project: roboshop
     component: mysql
