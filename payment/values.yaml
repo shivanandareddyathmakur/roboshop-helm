@@ -1,8 +1,8 @@
 configmap:
   carthost: "cart"
-  cartport: "8080"
+  cartport: 8080
   userhost: "user"
-  userport: "8080"
+  userport: 8080
   amqphost: "rabbitmq"
   amqpuser: "roboshop"
   amqpuser: "roboshop123"
