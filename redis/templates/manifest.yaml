@@ -42,10 +42,10 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  type: clusterIP
   name: redis
   namespace: roboshop
 spec:  
+  type: clusterIP
   selector:
     project: roboshop
     component: redis
