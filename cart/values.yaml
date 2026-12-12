@@ -1,0 +1,6 @@
+configmap:
+  mongoURL: "mongodb://mongodb:27017/catalogue"
+deployment: 
+  imageRepo: shivan25s/catalogue
+  imageVersion: v1
+#by default it take from value.yaml file only

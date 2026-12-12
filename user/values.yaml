@@ -1,0 +1,9 @@
+configmap:
+  redisURL: "redis://redis:6379"
+  mongoURL: "mongodb://mongodb:27017/users"
+deployment: 
+  imageRepo: shivan25s/user
+  imageVersion: v1
+service:
+  type: ClusterIP
+#by default it take from value.yaml file only
